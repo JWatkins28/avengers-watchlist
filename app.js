@@ -348,7 +348,10 @@
         : `<span class="badge chrono">Release #${m.releaseOrder}</span>`;
       return `
       <div class="card ${m.watched ? "watched" : ""} ${m.upcoming ? "upcoming" : ""}" style="--phase-color:${color}; animation-delay:${Math.min(i * 25, 400)}ms" data-id="${m.id}">
-        <div class="poster" style="--poster-bg:${posterGradient(m.id)}">${m.icon}</div>
+        <div class="poster" style="--poster-bg:${posterGradient(m.id)}">
+          <span class="poster-fallback">${m.icon}</span>
+          ${m.poster ? `<img class="poster-img" src="${m.poster}" alt="${m.title} poster" loading="lazy" onerror="this.remove()">` : ""}
+        </div>
         <div class="badge-row">
           <span class="badge phase">Phase ${m.phase}</span>
           ${orderBadge}

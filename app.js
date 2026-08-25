@@ -182,11 +182,13 @@
             changed = true;
             if (remoteWatched && !m.watched) showToast(`✅ Marked watched: ${m.title}`);
             m.watched = remoteWatched;
+            patchCard(m);
           }
         });
         if (changed) {
           saveLocalState(stateFromMovies());
-          render();
+          updateStones();
+          updateProgress();
         }
         gh.lastSyncedAt = new Date();
         updateSyncStatus();
@@ -231,6 +233,7 @@
 
   let sortMode = "release";
   let phaseMode = "all";
+  let mediaMode = "all";
   let query = "";
   let hasSnapped = false;
   let toastTimer = null;
@@ -243,6 +246,7 @@
   const searchBox = document.getElementById("searchBox");
   const sortToggle = document.getElementById("sortToggle");
   const phaseFilter = document.getElementById("phaseFilter");
+  const mediaFilter = document.getElementById("mediaFilter");
   const snapOverlay = document.getElementById("snapOverlay");
   const settingsBtn = document.getElementById("settingsBtn");
   const settingsModal = document.getElementById("settingsModal");
@@ -328,8 +332,19 @@
 
   function matchesFilters(m) {
     if (phaseMode !== "all" && String(m.phase) !== phaseMode) return false;
+    if (mediaMode !== "all" && m.type !== mediaMode) return false;
     if (query && !m.title.toLowerCase().includes(query)) return false;
     return true;
+  }
+
+  function watchLabelFor(m) {
+    if (m.upcoming) return "Not released yet";
+    return m.watched ? "Watched" : "Mark as watched";
+  }
+
+  function ratingBadge(m) {
+    if (!m.rating) return "";
+    return `<span class="rating">⭐ ${m.rating.toFixed(1)}</span>`;
   }
 
   function render() {
@@ -346,11 +361,13 @@
       const crossBadge = sortMode === "release"
         ? `<span class="badge chrono">Timeline #${m.chronoOrder}</span>`
         : `<span class="badge chrono">Release #${m.releaseOrder}</span>`;
+      const isSeries = m.type === "series";
       return `
-      <div class="card ${m.watched ? "watched" : ""} ${m.upcoming ? "upcoming" : ""}" style="--phase-color:${color}; animation-delay:${Math.min(i * 25, 400)}ms" data-id="${m.id}">
+      <div class="card ${m.watched ? "watched" : ""} ${m.upcoming ? "upcoming" : ""} ${isSeries ? "is-series" : ""}" style="--phase-color:${color}; animation-delay:${Math.min(i * 25, 400)}ms" data-id="${m.id}">
         <div class="poster" style="--poster-bg:${posterGradient(m.id)}">
           <span class="poster-fallback">${m.icon}</span>
           ${m.poster ? `<img class="poster-img" src="${m.poster}" alt="${m.title} poster" loading="lazy" onerror="this.remove()">` : ""}
+          ${isSeries ? '<span class="series-ribbon">📺 SERIES</span>' : ""}
         </div>
         <div class="badge-row">
           <span class="badge phase">Phase ${m.phase}</span>
@@ -358,12 +375,12 @@
           ${crossBadge}
           ${m.upcoming ? '<span class="badge upcoming-badge">🔒 Upcoming</span>' : ""}
         </div>
-        <p class="title">${m.title}</p>
-        <p class="year">${fmtDate(m.releaseDate)}</p>
+        <p class="title">${m.title}${isSeries ? ` <span class="season-label">${m.seasonLabel}</span>` : ""}</p>
+        <p class="year">${fmtDate(m.releaseDate)}${isSeries && m.episodes ? ` • ${m.episodes} episodes` : ""} ${ratingBadge(m)}</p>
         ${m.note ? `<p class="note">${m.note}</p>` : ""}
         <div class="watch-row">
           <input type="checkbox" class="checkbox" ${m.watched ? "checked" : ""} ${m.upcoming ? "disabled" : ""} data-id="${m.id}">
-          <span class="watch-label">${m.upcoming ? "Not released yet" : (m.watched ? "Watched" : "Mark as watched")}</span>
+          <span class="watch-label">${watchLabelFor(m)}</span>
         </div>
       </div>`;
     }).join("");
@@ -376,12 +393,27 @@
     updateProgress();
   }
 
+  // Lightweight in-place update for a single card — avoids rebuilding the
+  // whole grid (which would replay every card's entrance animation) just
+  // because one checkbox changed.
+  function patchCard(movie) {
+    const card = grid.querySelector(`.card[data-id="${movie.id}"]`);
+    if (!card) return; // not currently visible under the active filter/search
+    card.classList.toggle("watched", movie.watched);
+    const label = card.querySelector(".watch-label");
+    if (label) label.textContent = watchLabelFor(movie);
+    const checkbox = card.querySelector(".checkbox");
+    if (checkbox) checkbox.checked = movie.watched;
+  }
+
   function onToggle(e) {
     const id = e.target.dataset.id;
     const movie = movies.find(m => m.id === id);
     if (!movie) return;
     movie.watched = e.target.checked;
-    render();
+    patchCard(movie);
+    updateStones();
+    updateProgress();
     saveLocalState(stateFromMovies());
     schedulePush();
     if (movie.watched) {
@@ -414,6 +446,15 @@
     phaseFilter.querySelectorAll("button").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     phaseMode = btn.dataset.phase;
+    render();
+  });
+
+  mediaFilter.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-media]");
+    if (!btn) return;
+    mediaFilter.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    mediaMode = btn.dataset.media;
     render();
   });
 

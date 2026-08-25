@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avengers Watchlist</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🅰️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div id="snapOverlay" class="snap-overlay" aria-hidden="true">
+  <div class="snap-text">I am inevitable.</div>
+</div>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <svg class="shield-logo" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="96" fill="#c81f24"/>
+        <circle cx="100" cy="100" r="78" fill="#f2f2f2"/>
+        <circle cx="100" cy="100" r="60" fill="#c81f24"/>
+        <circle cx="100" cy="100" r="30" fill="#2b4b8f"/>
+        <polygon points="100,78 108,96 128,96 112,108 118,128 100,116 82,128 88,108 72,96 92,96"
+                 fill="#f2f2f2"/>
+      </svg>
+      <div class="hero-titles">
+        <h1>AVENGERS <span>WATCHLIST</span></h1>
+        <p class="tagline">Assemble the saga. Track every mission, Agent <span id="agentName">Justin</span>.</p>
+      </div>
+      <button id="settingsBtn" class="settings-btn" type="button" title="Sync settings">⚙️</button>
+    </div>
+
+    <div class="stones-row" id="stonesRow" title="Complete every film in a Phase to light its Infinity Stone">
+      <!-- stones injected by JS -->
+    </div>
+
+    <div class="progress-panel">
+      <div class="snap-meter"><div class="snap-fill" id="snapFill"></div></div>
+      <div class="stats" id="statsText">Loading mission log…</div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <input type="search" id="searchBox" placeholder="🔍 Search the multiverse for a title…" autocomplete="off">
+
+    <div class="sort-toggle" id="sortToggle">
+      <button data-sort="release" class="active" type="button">🎬 Release Order</button>
+      <button data-sort="chrono" type="button">⏳ Chronological Order</button>
+    </div>
+
+    <div class="phase-filter" id="phaseFilter">
+      <button data-phase="all" class="active" type="button">All Phases</button>
+      <button data-phase="1" type="button">Phase 1</button>
+      <button data-phase="2" type="button">Phase 2</button>
+      <button data-phase="3" type="button">Phase 3</button>
+      <button data-phase="4" type="button">Phase 4</button>
+      <button data-phase="5" type="button">Phase 5</button>
+      <button data-phase="6" type="button">Phase 6</button>
+    </div>
+  </section>
+
+  <main id="movieGrid" class="movie-grid" aria-live="polite"></main>
+
+  <footer class="footer">
+    <p>Progress saves to this browser automatically. Open Settings (⚙️) to sync across devices. 🛰️</p>
+  </footer>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div id="settingsModal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>⚙️ Sync Settings</h2>
+      <button id="closeSettingsBtn" class="modal-close" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <section class="modal-section">
+      <h3>🔗 GitHub Sync</h3>
+      <p class="modal-copy">
+        Connect a GitHub personal access token to sync your watched list across every device via a
+        private Gist on your own account — no database, just GitHub. Create one at
+        <strong>github.com → Settings → Developer settings → Personal access tokens → Tokens (classic)</strong>
+        with only the <strong>gist</strong> scope checked. Your token is stored only in this browser
+        and sent only to api.github.com.
+      </p>
+      <p id="syncStatus" class="sync-status">Not connected — progress is only saved in this browser.</p>
+      <div class="modal-row">
+        <input type="password" id="ghTokenInput" placeholder="Paste your GitHub token (ghp_...)" autocomplete="off">
+        <button id="ghConnectBtn" class="modal-btn primary" type="button">Connect</button>
+        <button id="ghDisconnectBtn" class="modal-btn danger" type="button" style="display:none">Disconnect</button>
+      </div>
+    </section>
+
+    <section class="modal-section">
+      <h3>📁 Export / Import</h3>
+      <p class="modal-copy">No GitHub account? Download your watched list as a file, then import it on another device.</p>
+      <div class="modal-row">
+        <button id="exportBtn" class="modal-btn" type="button">⬇️ Export watched list</button>
+        <label class="modal-btn file-label">
+          ⬆️ Import watched list
+          <input type="file" id="importInput" accept="application/json" hidden>
+        </label>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="movies-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,8 +1,8 @@
-# Avengers Watchlist
+# Marvel Universe Watchlist
 
-A local-first, Avengers-themed tracker for watching every MCU movie — in release
-order or chronological order — with a live checklist. 100% static: no server,
-no database, hostable straight from GitHub Pages.
+A local-first, comic-styled tracker for watching every MCU movie and TV series —
+in release order or chronological order — with a live checklist. 100% static:
+no server, no database, hostable straight from GitHub Pages.
 
 ## Run it locally
 

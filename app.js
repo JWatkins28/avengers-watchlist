@@ -368,6 +368,7 @@
           <span class="poster-fallback">${m.icon}</span>
           ${m.poster ? `<img class="poster-img" src="${m.poster}" alt="${m.title} poster" loading="lazy" onerror="this.remove()">` : ""}
           ${isSeries ? '<span class="series-ribbon">📺 SERIES</span>' : ""}
+          <span class="watched-stamp">WATCHED</span>
         </div>
         <div class="badge-row">
           <span class="badge phase">Phase ${m.phase}</span>
@@ -482,7 +483,7 @@
   const ctx = canvas.getContext("2d");
   let stars = [];
   let particles = [];
-  const CONFETTI_COLORS = ["#f5c518", "#ed1d24", "#4a90d9", "#2ecc71", "#9b59b6", "#ffffff"];
+  const CONFETTI_COLORS = ["#ed1d24", "#f5c518", "#2b4b8f", "#ffffff"];
 
   function resizeCanvas() {
     canvas.width = window.innerWidth;

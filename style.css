@@ -16,6 +16,9 @@
   --p4: #9b59b6;
   --p5: #ed1d24;
   --p6: #1abc9c;
+  --cover-red: #c81324;
+  --cover-orange: #f0631f;
+  --cover-gold: #f9c53d;
   --shadow-sm: 4px 4px 0 var(--ink);
   --shadow-md: 6px 6px 0 var(--ink);
   --shadow-lg: 9px 9px 0 var(--ink);
@@ -36,9 +39,9 @@ html, body{
   position: fixed; inset: 0;
   z-index: 0;
   background:
-    radial-gradient(circle, rgba(255,255,255,.06) 1px, transparent 1.4px) 0 0/16px 16px,
-    radial-gradient(ellipse at 20% 0%, #131b3a 0%, var(--bg) 55%),
-    radial-gradient(ellipse at 80% 100%, #2a1030 0%, transparent 60%);
+    radial-gradient(circle, rgba(10,10,10,.12) 1px, transparent 1.4px) 0 0/13px 13px,
+    repeating-conic-gradient(from 0deg at 50% 8%, rgba(255,255,255,.10) 0deg 1.6deg, transparent 1.6deg 8deg),
+    linear-gradient(180deg, var(--cover-red) 0%, var(--cover-orange) 45%, var(--cover-gold) 100%);
 }
 
 .page{
@@ -52,8 +55,40 @@ html, body{
 /* ---------- Hero ---------- */
 .hero{
   text-align: center;
-  padding-bottom: 18px;
   position: relative;
+  background: var(--panel);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  padding: 22px 20px 18px;
+}
+.issue-box{
+  position: absolute;
+  top: -14px;
+  left: 14px;
+  background: #f4ead2;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 4px 10px;
+  transform: rotate(-4deg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+.issue-label{
+  font-family: 'Bangers', cursive;
+  color: var(--red-2);
+  font-size: .8rem;
+  letter-spacing: .5px;
+}
+.issue-num{
+  font-family: 'Comic Neue', sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: .6rem;
+  letter-spacing: .5px;
 }
 .hero-inner{
   display: flex;
@@ -76,14 +111,22 @@ h1{
   font-size: clamp(2.2rem, 6vw, 3.6rem);
   letter-spacing: 2px;
   margin: 0;
-  color: var(--gold);
-  -webkit-text-stroke: 2px var(--ink);
+  background: linear-gradient(180deg, #ffffff 0%, #d7deed 35%, #93a0bd 65%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--ink);
   paint-order: stroke fill;
   text-shadow: 4px 4px 0 var(--ink);
   transform: rotate(-1.2deg);
   display: inline-block;
 }
-h1 span{ color: var(--red); }
+h1 span{
+  background: linear-gradient(180deg, var(--gold) 0%, var(--red) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 .tagline{
   margin: 8px 0 0;
   color: var(--text-dim);
@@ -435,14 +478,15 @@ h1 span{ color: var(--red); }
 .footer{
   text-align: center;
   margin-top: 40px;
-  color: var(--text-dim);
+  color: var(--ink);
   font-size: .85rem;
   font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255,255,255,.35);
 }
 .tmdb-credit{
   font-size: .72rem;
   font-weight: 400;
-  opacity: .6;
+  opacity: .75;
   margin-top: 4px;
 }
 

@@ -478,22 +478,17 @@
     importInput.value = "";
   });
 
-  // ---------- Starfield background + confetti share ONE render loop ----------
+  // ---------- Comic-cover CSS background + confetti canvas ----------
+  // The warm gradient / sunburst / halftone backdrop is pure CSS on #starfield
+  // (see style.css) — this canvas is now used only for the confetti bursts.
   const canvas = document.getElementById("starfield");
   const ctx = canvas.getContext("2d");
-  let stars = [];
   let particles = [];
   const CONFETTI_COLORS = ["#ed1d24", "#f5c518", "#2b4b8f", "#ffffff"];
 
   function resizeCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    stars = Array.from({ length: 140 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 1.4 + 0.2,
-      tw: Math.random() * Math.PI * 2,
-    }));
   }
 
   function burstConfetti(x, y, count) {
@@ -511,16 +506,6 @@
 
   function frame() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    stars.forEach(s => {
-      s.tw += 0.02;
-      const alpha = 0.4 + Math.sin(s.tw) * 0.4;
-      ctx.globalAlpha = Math.max(alpha, 0);
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
 
     if (particles.length) {
       particles.forEach(p => {

@@ -111,22 +111,13 @@ h1{
   font-size: clamp(2.2rem, 6vw, 3.6rem);
   letter-spacing: 2px;
   margin: 0;
-  background: linear-gradient(180deg, #ffffff 0%, #d7deed 35%, #93a0bd 65%, #ffffff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-stroke: 2.5px var(--ink);
+  color: var(--gold);
+  -webkit-text-stroke: 1.5px var(--ink);
   paint-order: stroke fill;
-  text-shadow: 4px 4px 0 var(--ink);
-  transform: rotate(-1.2deg);
+  text-shadow: 3px 3px 0 var(--ink);
   display: inline-block;
 }
-h1 span{
-  background: linear-gradient(180deg, var(--gold) 0%, var(--red) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+h1 span{ color: var(--red); }
 .tagline{
   margin: 8px 0 0;
   color: var(--text-dim);

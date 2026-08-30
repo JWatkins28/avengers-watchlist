@@ -234,6 +234,7 @@
   let sortMode = "release";
   let phaseMode = "all";
   let mediaMode = "all";
+  let upNextOnly = false;
   let query = "";
   let hasSnapped = false;
   let toastTimer = null;
@@ -247,6 +248,7 @@
   const sortToggle = document.getElementById("sortToggle");
   const phaseFilter = document.getElementById("phaseFilter");
   const mediaFilter = document.getElementById("mediaFilter");
+  const upNextBtn = document.getElementById("upNextBtn");
   const snapOverlay = document.getElementById("snapOverlay");
   const settingsBtn = document.getElementById("settingsBtn");
   const settingsModal = document.getElementById("settingsModal");
@@ -333,6 +335,7 @@
   function matchesFilters(m) {
     if (phaseMode !== "all" && String(m.phase) !== phaseMode) return false;
     if (mediaMode !== "all" && m.type !== mediaMode) return false;
+    if (upNextOnly && m.watched) return false;
     if (query && !m.title.toLowerCase().includes(query)) return false;
     return true;
   }
@@ -400,6 +403,18 @@
   function patchCard(movie) {
     const card = grid.querySelector(`.card[data-id="${movie.id}"]`);
     if (!card) return; // not currently visible under the active filter/search
+
+    // If this change means the card no longer belongs under the active
+    // filters (e.g. "Up Next" hides it the moment it's checked off),
+    // fade it out and remove it instead of just updating its state.
+    if (!matchesFilters(movie)) {
+      card.style.transition = "opacity .25s ease, transform .25s ease";
+      card.style.opacity = "0";
+      card.style.transform = "scale(.92)";
+      setTimeout(() => card.remove(), 250);
+      return;
+    }
+
     card.classList.toggle("watched", movie.watched);
     const label = card.querySelector(".watch-label");
     if (label) label.textContent = watchLabelFor(movie);
@@ -456,6 +471,13 @@
     mediaFilter.querySelectorAll("button").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     mediaMode = btn.dataset.media;
+    render();
+  });
+
+  upNextBtn.addEventListener("click", () => {
+    upNextOnly = !upNextOnly;
+    upNextBtn.classList.toggle("active", upNextOnly);
+    upNextBtn.textContent = upNextOnly ? "✅ Showing Up Next" : "🎯 Up Next";
     render();
   });
 

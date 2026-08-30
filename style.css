@@ -224,7 +224,7 @@ h1 span{ color: var(--red); }
   flex-wrap: wrap;
   justify-content: center;
 }
-.sort-toggle button, .phase-filter button, .media-filter button{
+.sort-toggle button, .phase-filter button, .media-filter button, .up-next-btn{
   font-family: 'Comic Neue', sans-serif;
   font-weight: 700;
   font-size: .8rem;
@@ -238,18 +238,29 @@ h1 span{ color: var(--red); }
   transition: transform .12s ease, box-shadow .12s ease;
   box-shadow: 3px 3px 0 var(--ink);
 }
-.sort-toggle button:hover, .phase-filter button:hover, .media-filter button:hover{
+.sort-toggle button:hover, .phase-filter button:hover, .media-filter button:hover, .up-next-btn:hover{
   color: var(--text);
   transform: translate(-1px,-1px);
   box-shadow: 4px 4px 0 var(--ink);
 }
-.sort-toggle button:active, .phase-filter button:active, .media-filter button:active{
+.sort-toggle button:active, .phase-filter button:active, .media-filter button:active, .up-next-btn:active{
   transform: translate(2px,2px);
   box-shadow: 1px 1px 0 var(--ink);
 }
 .sort-toggle button.active, .phase-filter button.active, .media-filter button.active{
   background: linear-gradient(135deg, var(--red-2), var(--red));
   color: #fff;
+  transform: translate(-1px,-1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.up-next-btn{
+  font-weight: 800;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.up-next-btn.active{
+  background: linear-gradient(135deg, var(--gold), #d99a1a);
+  color: var(--ink);
   transform: translate(-1px,-1px);
   box-shadow: 4px 4px 0 var(--ink);
 }
